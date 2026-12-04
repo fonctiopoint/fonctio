@@ -678,19 +678,6 @@ const MODELES = {
       + 'séance et de me préciser les suites qui y seront données.',
   }],
 
-  'role-ass': [{
-    type: 'demande',
-    titre: 'Signaler un manquement au secret professionnel',
-    objet: 'Signalement — secret professionnel',
-    decision: 'Je souhaite porter à votre connaissance des faits qui me paraissent constituer un '
-      + 'manquement au secret professionnel.',
-    fondement: "L'article L. 411-3 du code de l'action sociale et des familles soumet les "
-      + "assistants de service social au secret professionnel, dont la violation est sanctionnée "
-      + "par l'article 226-13 du code pénal.",
-    demande: 'Je vous demande de bien vouloir examiner ces faits et de me préciser les suites qui '
-      + 'y seront données.',
-  }],
-
   'delegations-sociales': [{
     type: 'gracieux',
     titre: 'Refus d\'une prestation d\'action sociale',
