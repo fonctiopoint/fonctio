@@ -1,6 +1,7 @@
 // src/navigation/AppNavigator.js
 import React, { useState, useRef } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Platform, Animated } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StackActions } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
@@ -62,6 +63,13 @@ const CustomTabBar = ({ state, navigation }) => {
   const theme = useTheme();
   const F = filets(theme.isDark);
   const C = couleurs(theme.isDark);
+  // L'application s'affiche sous les barres système (bord à bord). Selon le
+  // téléphone, le bas de l'écran est occupé par trois boutons (retour, accueil,
+  // applications récentes), par une simple barre de geste, ou par rien du tout :
+  // la barre d'onglets prend donc la hauteur réellement occupée, plus un petit
+  // jeu, au lieu d'une marge fixe qui passait sous les boutons du téléphone.
+  const insets = useSafeAreaInsets();
+  const bas = insets.bottom > 0 ? insets.bottom + 4 : 10;
   const tabs = [
     { name: 'HomeTabs', label: 'Accueil', icon: 'home', iconOutline: 'home-outline' },
     { name: 'SimulateurTabs', label: 'Simulateur', icon: 'calculator', iconOutline: 'calculator-outline' },
@@ -83,7 +91,13 @@ const CustomTabBar = ({ state, navigation }) => {
   };
 
   return (
-    <View style={[styles.tabBar, { backgroundColor: theme.bgWarm, borderTopColor: F.rubrique }]}>
+    <View style={[styles.tabBar, {
+      backgroundColor: theme.bgWarm,
+      borderTopColor: F.rubrique,
+      paddingBottom: bas,
+      paddingLeft: 8 + insets.left,
+      paddingRight: 8 + insets.right,
+    }]}>
       {state.routes.map((route, index) => {
         const tab = tabs[index];
         const actif = state.index === index;
@@ -145,8 +159,6 @@ const styles = StyleSheet.create({
   tabBar: {
     flexDirection: 'row',
     borderTopWidth: 1,
-    paddingBottom: Platform.OS === 'ios' ? 24 : 10,
-    paddingHorizontal: 8,
   },
   // Le trait de l'onglet courant est la bordure haute de l'onglet lui-même : il
   // touche ainsi le filet de la barre, sans intercalaire à positionner.
