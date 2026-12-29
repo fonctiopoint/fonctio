@@ -56,23 +56,6 @@ export const VEILLE = [
     },
     integre: false,
   },
-  {
-    id: "decret-2026-705",
-    date: "2026-08-08",
-    publie: "2026-08-08",
-    rectificatif: null,
-    vigueur: null,
-    fiches: ["cmo", "clm", "cld"],
-    versants: ["fpe", "fpt", "fph"],
-    portee: "modif",
-    titre: "Correction d'une numérotation dans le décret congés maladie du 29 juillet 2026",
-    resume: "Un rectificatif corrige une erreur matérielle du décret n° 2026-705 du 29 juillet 2026 sur les congés pour raisons de santé : au deuxième alinéa du 7° de son article 3, l'article créé est numéroté « Art. 26-1 » et non « Art. 21-6 ». Aucun droit ni montant n'est modifié, seule la référence à citer change.",
-    source: {
-      texte: "Décret n° 2026-705 du 29 juillet 2026 relatif aux congés pour raisons de santé des agents publics civils et militaires (rectificatif), JORF n° 177 du 31 juillet 2026, texte n° 70",
-      url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054643099",
-    },
-    integre: true,
-  },
   /* @veille:end */
 ];
 
