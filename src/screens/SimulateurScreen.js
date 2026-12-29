@@ -1,5 +1,5 @@
 // src/screens/SimulateurScreen.js
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useContext, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity,
   StyleSheet, StatusBar, TextInput, Modal
@@ -10,6 +10,7 @@ import { Colors } from '../theme';
 import { useRegistre, FILET } from '../theme/registreStyles';
 import { Fil, TeteDePage, Section, BlocFilet, Paragraphe, Action } from '../components/registre';
 import { SERIF, MONO, MONO_LEGER, T, V } from '../theme/registre';
+import { VersantContext } from '../navigation/VersantContext';
 
 // ── Durées maximales réglementaires par régime ─────────────────────────────
 // Sources référencées dans les commentaires de chaque cas
@@ -485,7 +486,10 @@ function getDateFin(dateDebut, nbMois) {
 export default function SimulateurScreen({ navigation }) {
   const ui0 = useRegistre();
   const [statut, setStatut] = useState(null);
-  const [versant, setVersant] = useState(null);
+  // Le versant choisi dans l'app est repris ici. L'agent peut en simuler un
+  // autre sans changer celui de l'app.
+  const { versant: versantApp } = useContext(VersantContext);
+  const [versant, setVersant] = useState(versantApp);
   const [regime, setRegime] = useState(null);
   const [traitement, setTraitement] = useState('');
   const [primes, setPrimes] = useState('');
@@ -496,6 +500,10 @@ export default function SimulateurScreen({ navigation }) {
   // défavorable, qui est ce qu'on veut voir en premier.
   const [moisSelectionne, setMoisSelectionne] = useState(null);
   const [modeMontant, setModeMontant] = useState('brut');
+
+  useEffect(() => {
+    setVersant(versantApp); setRegime(null); setAnciennete(null); setMoisSelectionne(null);
+  }, [versantApp]);
 
   const etape = !statut ? 1 : !versant ? 2 : !traitement ? 3 : 4;
   const regimes = statut === 'titulaire' ? REGIMES_TITULAIRE : REGIMES_CONTRACTUEL;
@@ -580,7 +588,7 @@ export default function SimulateurScreen({ navigation }) {
           </>
         )}
 
-        {!!versant && (
+        {!!statut && !!versant && (
           <>
             {section('Votre rémunération brute')}
             <Champ ui={ui} label="Traitement indiciaire" valeur={traitement} onChange={setTraitement}
@@ -603,7 +611,7 @@ export default function SimulateurScreen({ navigation }) {
           </>
         )}
 
-        {!!versant && parseFloat(traitement) > 0 && (
+        {!!statut && !!versant && parseFloat(traitement) > 0 && (
           <>
             {section("Le régime de l'arrêt")}
             {regimes.map((r, i) => (

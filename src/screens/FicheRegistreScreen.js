@@ -56,6 +56,14 @@ const formatDateFr = (iso) => {
 
 const deuxChiffres = (n) => String(n).padStart(2, '0');
 
+// La date de « À jour au » : celle où le texte s'applique, ou celle où il est
+// paru tant qu'il ne s'applique pas encore. Une fiche n'est pas à jour au futur.
+const dateAJour = ({ date, vigueur }) => {
+  const j = new Date();
+  const aujourdhui = `${j.getFullYear()}-${deuxChiffres(j.getMonth() + 1)}-${deuxChiffres(j.getDate())}`;
+  return vigueur && vigueur <= aujourdhui ? vigueur : date;
+};
+
 // Au-delà de cette longueur, la valeur ne tient plus à droite du libellé sur un
 // écran de téléphone : elle passe sous lui. Elle n'est jamais tronquée.
 // 22 et non 24 : « Aucune — allocations CAF » tenait tout juste sur cet écran
@@ -223,7 +231,7 @@ export default function FicheRegistreScreen({ navigation, route }) {
     const teinte = alerte ? C.attention : C.versant;
     const titreBloc = alerte
       ? `${enAttente.length} évolution${enAttente.length > 1 ? 's' : ''} à connaître`
-      : `À jour au ${formatDateFr(majs[0].vigueur || majs[0].date)}`;
+      : `À jour au ${formatDateFr(dateAJour(majs[0]))}`;
     pousser(
       <View key="veille" style={[s.blocFilet, s.veille, { borderLeftColor: teinte }]}>
         <TouchableOpacity onPress={() => setVeilleOuverte(o => !o)} activeOpacity={0.7} disabled={!alerte}>

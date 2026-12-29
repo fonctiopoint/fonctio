@@ -1,5 +1,5 @@
 // src/navigation/AppNavigator.js
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StackActions } from '@react-navigation/native';
@@ -18,6 +18,7 @@ import SimulateurScreen from '../screens/SimulateurScreen';
 import ProfilScreen from '../screens/ProfilScreen';
 import SearchScreen from '../screens/SearchScreen';
 import SettingsScreen from '../screens/SettingsScreen';
+import { useSettings } from '../utils/SettingsContext';
 // Réexporté pour les imports existants ; la déclaration est dans son propre
 // fichier, hors du cycle AppNavigator ↔ écrans.
 import { VersantContext } from './VersantContext';
@@ -136,15 +137,20 @@ function MainTabs({ versant, setVersant }) {
 }
 
 export default function AppNavigator() {
-  const [versant, setVersant] = useState(null);
+  // Le versant est gardé avec les réglages : il était redemandé à chaque
+  // ouverture de l'app. App.js n'affiche cet écran qu'une fois les réglages lus,
+  // l'agent qui a déjà choisi ne voit donc pas passer l'écran de choix.
+  const { settings, updateSetting } = useSettings();
+  const versant = ['fpe', 'fpt', 'fph'].includes(settings.versant) ? settings.versant : null;
+  const setVersant = (v) => updateSetting('versant', v);
   const appOpacity = useRef(new Animated.Value(0)).current;
 
-  const handleVersantSelected = (v) => {
-    setVersant(v);
-    Animated.timing(appOpacity, { toValue: 1, duration: 400, useNativeDriver: true }).start();
-  };
+  const choisi = !!versant;
+  useEffect(() => {
+    if (choisi) Animated.timing(appOpacity, { toValue: 1, duration: 400, useNativeDriver: true }).start();
+  }, [choisi, appOpacity]);
 
-  if (!versant) return <WelcomeScreen onVersantSelected={handleVersantSelected} />;
+  if (!versant) return <WelcomeScreen onVersantSelected={setVersant} />;
 
   return (
     <VersantContext.Provider value={{ versant, setVersant }}>

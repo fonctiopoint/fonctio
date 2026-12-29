@@ -100,6 +100,7 @@ export const DEFAULT_SETTINGS = {
   fontSize: 'normal',       // 'small' | 'normal' | 'large'
   darkMode: 'auto',         // 'auto' | 'light' | 'dark'
   showNouveautes: true,     // boolean — UNE SEULE CLÉ pour toute l'app
+  versant: null,            // 'fpe' | 'fpt' | 'fph' — null tant qu'il n'a pas été choisi
 };
 
 export async function getSettings() {
