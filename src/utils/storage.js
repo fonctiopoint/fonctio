@@ -82,16 +82,23 @@ export async function getRecent() {
 }
 
 // ── Bannière Nouveautés ────────────────────────────────────────────────────
-export async function isNouveautesDismissed(version) {
+// Ce que l'agent a déjà masqué : la version des nouveautés écrites à la main et
+// l'identifiant de chaque notice. Une notice parue ensuite s'affiche donc même
+// chez celui qui avait touché « Ne plus afficher ».
+// Jusqu'à la v12, la clé contenait la seule version, en texte simple.
+export async function getNouveautesMasquees() {
   try {
     const val = await AsyncStorage.getItem(KEYS.NOUVEAUTES_DISMISSED);
-    return val === version;
-  } catch { return false; }
+    if (!val) return [];
+    return val.startsWith('[') ? JSON.parse(val) : [val];
+  } catch { return []; }
 }
 
-export async function dismissNouveautes(version) {
+export async function masquerNouveautes(ids) {
   try {
-    await AsyncStorage.setItem(KEYS.NOUVEAUTES_DISMISSED, version);
+    const deja = await getNouveautesMasquees();
+    await AsyncStorage.setItem(KEYS.NOUVEAUTES_DISMISSED,
+      JSON.stringify([...new Set([...deja, ...ids])]));
   } catch {}
 }
 

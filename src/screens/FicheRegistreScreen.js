@@ -109,7 +109,8 @@ export default function FicheRegistreScreen({ navigation, route }) {
   const fiche = getFicheById(ficheId);
   const { versant } = useContext(VersantContext);
   const [favori, setFavori] = useState(false);
-  const [veilleOuverte, setVeilleOuverte] = useState(false);
+  // Ouverte d'emblée quand on vient de la notice annoncée sur l'accueil.
+  const [veilleOuverte, setVeilleOuverte] = useState(!!route.params?.veille);
   const ui0 = useRegistre();
 
   useEffect(() => {

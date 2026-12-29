@@ -91,9 +91,14 @@ export const getMajsForFiche = (ficheId, versant) =>
 export const getMajsEnAttente = (ficheId, versant) =>
   getMajsForFiche(ficheId, versant).filter(v => !v.integre);
 
-/** Fil d'actualité juridique, tous sujets confondus. */
-export const getMajsRecentes = (versant, limite = 20) =>
+// Une notice reste une nouveauté tant que la fiche ne la reflète pas, dans la
+// limite de trois : au-delà, le bloc pousserait les modules hors de l'écran.
+const MAX_NOUVEAUTES = 3;
+
+/** Les notices annoncées sur l'accueil, plus récentes d'abord. */
+export const getNouveautes = (versant) =>
   VEILLE
+    .filter(v => !v.integre && v.fiches?.length)
     .filter(v => !versant || !v.versants || v.versants.includes(versant))
     .sort(parPlusRecent)
-    .slice(0, limite);
+    .slice(0, MAX_NOUVEAUTES);

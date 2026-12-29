@@ -2,13 +2,15 @@
 // Sources vérifiables sur Légifrance : https://www.legifrance.gouv.fr
 
 // ─────────────────────────────────────────────────────────────────────────────
-// BANNIÈRE NOUVEAUTÉS — modifier ici à chaque mise à jour de contenu
-// Mettre active: false pour masquer la bannière
+// BANNIÈRE NOUVEAUTÉS — pour annoncer un changement de l'app elle-même
+// Les évolutions du droit n'ont rien à faire ici : les notices de veille.js
+// s'affichent d'elles-mêmes sur l'accueil, selon le versant de l'agent.
+// Mettre active: true pour l'afficher, puis false quand ce n'est plus nouveau
 // `version` n'est pas affichée : c'est la clé qui fait réapparaître la bannière après
 // une mise à jour chez un utilisateur qui l'avait fermée. La changer à chaque mise à jour.
 // ─────────────────────────────────────────────────────────────────────────────
 export const NOUVEAUTES = {
-  active: true,
+  active: false,
   version: 'v12',
   date: 'Novembre 2026',
   titre: 'Nouveautés — Novembre 2026',

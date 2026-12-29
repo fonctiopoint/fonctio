@@ -22,10 +22,11 @@ import { SERIF, MONO, MONO_LEGER, T, V } from '../theme/registre';
 import { Palette } from '../theme';
 import { useSettings } from '../utils/SettingsContext';
 import { MODULES, NOUVEAUTES, getFicheById } from '../data/fiches';
+import { getNouveautes } from '../data/veille';
 import { iconeDeModule } from '../theme/icones';
 import { chercherFiches } from '../utils/recherche';
 import {
-  getFavoris, getRecent, isNouveautesDismissed, dismissNouveautes,
+  getFavoris, getRecent, getNouveautesMasquees, masquerNouveautes,
 } from '../utils/storage';
 
 const VERSANTS = [
@@ -45,25 +46,26 @@ export default function HomeScreen({ navigation, versant, setVersant }) {
   const ui0 = useRegistre();
   const { settings } = useSettings();
   const [recherche, setRecherche] = useState('');
-  const [nouveautesVisible, setNouveautesVisible] = useState(false);
+  // null tant qu'on n'a pas lu ce que l'agent a masqué : rien ne s'affiche avant.
+  const [masquees, setMasquees] = useState(null);
   const [favoris, setFavoris] = useState([]);
   const [recents, setRecents] = useState([]);
 
   useFocusEffect(useCallback(() => {
     let monte = true;
     (async () => {
-      const [masquee, favs, recs] = await Promise.all([
-        isNouveautesDismissed(NOUVEAUTES.version),
+      const [masq, favs, recs] = await Promise.all([
+        getNouveautesMasquees(),
         getFavoris(),
         getRecent(),
       ]);
       if (!monte) return;
-      setNouveautesVisible(NOUVEAUTES.active && !masquee && settings.showNouveautes !== false);
+      setMasquees(masq);
       setFavoris(favs);
       setRecents(recs);
     })();
     return () => { monte = false; };
-  }, [settings.showNouveautes]));
+  }, []));
 
   const { th, t, inter, F, C } = ui0;
   const s = { ...ui0.s, ...propre(th, F) };
@@ -89,9 +91,16 @@ export default function HomeScreen({ navigation, versant, setVersant }) {
     return style;
   };
 
-  const masquerNouveautes = async () => {
-    await dismissNouveautes(NOUVEAUTES.version);
-    setNouveautesVisible(false);
+  // Les notices de la veille d'abord : ce sont des droits qui changent. Les
+  // lignes écrites à la main, sur l'app elle-même, viennent dessous.
+  const montrer = masquees !== null && settings.showNouveautes !== false;
+  const notices = montrer ? getNouveautes(versant).filter(n => !masquees.includes(n.id)) : [];
+  const lignes = montrer && NOUVEAUTES.active && !masquees.includes(NOUVEAUTES.version)
+    ? NOUVEAUTES.lignes : [];
+
+  const masquer = async (ids) => {
+    setMasquees(m => [...m, ...ids]);
+    await masquerNouveautes(ids);
   };
 
   // Un raccourci vers une fiche : son titre, et le module d'où elle vient.
@@ -199,10 +208,39 @@ export default function HomeScreen({ navigation, versant, setVersant }) {
           </>
         ) : (
           <>
-            {nouveautesVisible && (
+            {notices.length > 0 && (
+              <View style={espaceDeSection()}>
+                <BlocFilet ui={ui} couleur={C.attention} titre={notices.length > 1 ? 'Évolutions à connaître' : 'Une évolution à connaître'}>
+                  {notices.map((n, i) => (
+                    <TouchableOpacity
+                      key={n.id}
+                      style={[s.notice, i > 0 && s.noticeSuivante]}
+                      onPress={() => navigation.navigate('FicheDetail', { ficheId: n.fiches[0], veille: true })}
+                      activeOpacity={0.6}
+                      accessibilityRole="button"
+                    >
+                      <View style={s.noticeTexte}>
+                        <Text style={[s.noticeTitre, { fontSize: t(T.label), lineHeight: t(T.label) * 1.3 }]}>
+                          {n.titre}
+                        </Text>
+                        <Text style={[s.reference, s.noticeFiche, { fontSize: t(T.source) }]}>
+                          {getFicheById(n.fiches[0])?.titre}
+                        </Text>
+                      </View>
+                      <Ionicons name="chevron-forward" size={15} color={th.textMuted} />
+                    </TouchableOpacity>
+                  ))}
+                  <TouchableOpacity onPress={() => masquer(notices.map(n => n.id))} activeOpacity={0.7} style={s.masquer}>
+                    <Text style={[s.navTexte, { fontSize: t(T.num) }]}>Ne plus afficher</Text>
+                  </TouchableOpacity>
+                </BlocFilet>
+              </View>
+            )}
+
+            {lignes.length > 0 && (
               <View style={espaceDeSection()}>
                 <BlocFilet ui={ui} couleur={C.versant} titre={NOUVEAUTES.titre}>
-                  {NOUVEAUTES.lignes.map((ligne, i) => (
+                  {lignes.map((ligne, i) => (
                     <View key={i} style={[s.nouveaute, i > 0 && s.nouveauteSuivante]}>
                       <Text style={[s.detail, s.nouveauteTiret, { fontSize: t(T.detail), lineHeight: inter(T.detail) }]}>
                         —
@@ -210,7 +248,7 @@ export default function HomeScreen({ navigation, versant, setVersant }) {
                       <Paragraphe ui={ui} style={s.nouveauteTexte}>{ligne}</Paragraphe>
                     </View>
                   ))}
-                  <TouchableOpacity onPress={masquerNouveautes} activeOpacity={0.7} style={s.masquer}>
+                  <TouchableOpacity onPress={() => masquer([NOUVEAUTES.version])} activeOpacity={0.7} style={s.masquer}>
                     <Text style={[s.navTexte, { fontSize: t(T.num) }]}>Ne plus afficher</Text>
                   </TouchableOpacity>
                 </BlocFilet>
@@ -328,6 +366,11 @@ const propre = (th, F) => StyleSheet.create({
   premiereSection: { marginTop: 6 },
   avantSection: { marginTop: V.section },
   vide: { marginTop: 14 },
+  notice: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
+  noticeSuivante: { marginTop: 8 },
+  noticeTexte: { flex: 1 },
+  noticeTitre: { color: th.textPrimary, fontWeight: '600' },
+  noticeFiche: { marginTop: 3 },
   nouveauteSuivante: { marginTop: 4 },
   nouveaute: { flexDirection: 'row' },
   nouveauteTiret: { width: 16 },
