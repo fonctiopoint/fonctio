@@ -140,7 +140,7 @@ const REGIMES_AVEC_CARENCE = ['cmo', 'cmo_c'];
 //    1,4 SMIC depuis le 1er avril 2025 (c'était 1,8 SMIC avant).
 //  · Accident du travail : 60 % du salaire journalier pendant 28 jours, puis
 //    80 % à partir du 29e.
-const SMIC_MENSUEL = 1867.02;      // au 1er juin 2026
+const SMIC_MENSUEL = 1897.35;      // au 1er juin 2026
 const PLAFOND_IJ_MALADIE = 1.4;    // en nombre de SMIC mensuels
 const TAUX_IJ_MALADIE = 0.50;
 const TAUX_IJ_AT_DEBUT = 0.60;
