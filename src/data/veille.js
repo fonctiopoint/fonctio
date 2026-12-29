@@ -40,6 +40,23 @@
 export const VEILLE = [
   /* @veille:start — zone gérée par l'admin Fonctio — ne pas éditer à la main */
   {
+    id: "decret-2026-1196",
+    date: "2026-12-18",
+    publie: "2026-12-18",
+    rectificatif: null,
+    vigueur: "2027-01-01",
+    fiches: ["cmo-contractuels", "cgm"],
+    versants: ["fpe", "fpt", "fph"],
+    portee: "info",
+    titre: "Le salaire minimum à Mayotte passe à 10,03 euros de l'heure",
+    resume: "Le salaire minimum légal à Mayotte est porté à 10,03 euros brut de l'heure, soit 1 521,22 euros brut par mois pour 35 heures. C'est une hausse de 3,30 %. Cette valeur ne vaut qu'à Mayotte et ne concerne que les contrats de droit privé.",
+    source: {
+      texte: "Décret n° 2026-1196 du 17 décembre 2026 portant relèvement du salaire minimum de croissance à Mayotte",
+      url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055279332",
+    },
+    integre: false,
+  },
+  {
     id: "decret-99-581",
     date: "2026-12-16",
     publie: "2026-12-16",
