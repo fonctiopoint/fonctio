@@ -40,6 +40,23 @@
 export const VEILLE = [
   /* @veille:start — zone gérée par l'admin Fonctio — ne pas éditer à la main */
   {
+    id: "decret-2026-987",
+    date: "2026-10-24",
+    publie: "2026-10-24",
+    rectificatif: null,
+    vigueur: "2029-01-01",
+    fiches: ["psc-reforme", "prevoyance"],
+    versants: ["fpt"],
+    portee: "modif",
+    titre: "Prévoyance FPT : un socle minimum de 90 % du net garanti, au plus tard en 2029",
+    resume: "En arrêt maladie, dès le passage à demi-traitement, le contrat de prévoyance devra compléter votre paie jusqu'à 90 % du net (traitement, nouvelle bonification indiciaire et primes). Cela s'applique à la fin du contrat collectif en cours dans votre collectivité, et au plus tard le 1er janvier 2029. Demandez à votre employeur quand ce contrat prend fin.",
+    source: {
+      texte: "Décret n° 2026-987 du 23 octobre 2026 relatif à la protection sociale complémentaire en matière de couverture du risque prévoyance des agents publics territoriaux",
+      url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055012074",
+    },
+    integre: false,
+  },
+  {
     id: "decret-2026-705",
     date: "2026-08-08",
     publie: "2026-08-08",
