@@ -40,6 +40,23 @@
 export const VEILLE = [
   /* @veille:start — zone gérée par l'admin Fonctio — ne pas éditer à la main */
   {
+    id: "decret-99-581",
+    date: "2026-12-16",
+    publie: "2026-12-16",
+    rectificatif: null,
+    vigueur: "2027-01-01",
+    fiches: ["sft"],
+    versants: ["fpe"],
+    portee: "modif",
+    titre: "Le supplément de points des personnels techniques de l'aviation civile fixé pour 2027",
+    resume: "Le supplément de points de salaire versé à certains métiers techniques de l'aviation civile est reconduit pour l'année qui vient. Il va de 55 à 75 points selon le métier, dans la limite d'un nombre d'emplois fixé pour chacun. Il faut aussi une ancienneté minimale dans les fonctions : vérifiez auprès de votre service si vous y avez droit.",
+    source: {
+      texte: "Arrêté du 16 novembre 2026 pris en application du décret n° 99-581 du 9 juillet 1999 relatif à l'attribution d'une nouvelle bonification indiciaire au profit des personnels techniques gérés par la direction générale de l'aviation civile",
+      url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055260799",
+    },
+    integre: false,
+  },
+  {
     id: "decret-2026-987",
     date: "2026-10-24",
     publie: "2026-10-24",
