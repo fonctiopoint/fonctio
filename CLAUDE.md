@@ -22,6 +22,11 @@ en tête des fiches concernées. Écrite par l'admin entre les marqueurs
 `@veille:start` / `@veille:end`. Champ `integre` : `false` = bandeau ambre
 « évolution à connaître », `true` = marqueur de fraîcheur discret.
 
+Les entrées `integre: false` s'annoncent d'elles-mêmes sur l'accueil, trois au plus,
+selon le versant (`getNouveautes`). « Ne plus afficher » retient l'identifiant de
+chaque notice : la suivante s'affichera quand même. `NOUVEAUTES` dans `fiches.js` ne
+sert plus qu'à annoncer un changement de l'app elle-même.
+
 ## Les trois versants — le piège central
 
 Le versant actif vient de `VersantContext` (AppNavigator). Chaque fiche décline :
