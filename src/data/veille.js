@@ -49,7 +49,7 @@ export const VEILLE = [
     versants: ["fpe", "fpt", "fph"],
     portee: "info",
     titre: "Le SMIC passe à 1 897,35 € brut par mois",
-    resume: "Le salaire minimum horaire brut monte à 12,51 €, soit 1 897,35 € par mois pour 35 heures, une hausse de 1,6 %. À Mayotte, il est porté à 9,71 € de l'heure. Les agents publics dont la rémunération est inférieure à ce seuil reçoivent une indemnité qui complète la différence.",
+    resume: "Le salaire minimum horaire brut monte à 12,51 €, soit 1 897,35 € par mois pour 35 heures, une hausse de 1,6 %. Les agents publics dont la rémunération est inférieure à ce seuil reçoivent une indemnité qui complète la différence.",
     source: {
       texte: "Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance",
       url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987",
